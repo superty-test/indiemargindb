@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printful Etsy T-Shirt Calculator — IndieMarginDB</title>
+  <meta name="description" content="Calculate unit profit, net margin %, Break-Even ROAS, and monthly profit for printful etsy t-shirt with editable print, shipping, ad, and platform fee inputs.">
+  <link rel="canonical" href="https://superty-test.github.io/indiemargindb/printful-etsy-tshirt-profit-calculator.html">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Printful Etsy T-Shirt Calculator","description":"Calculate unit profit, net margin %, Break-Even ROAS, and monthly profit for printful etsy t-shirt with editable print, shipping, ad, and platform fee inputs.","url":"https://superty-test.github.io/indiemargindb/printful-etsy-tshirt-profit-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are ad costs critical on Print-on-Demand?","acceptedAnswer":{"@type":"Answer","text":"POD base garment + shipping often eats 55%-70% of selling price, leaving tighter margin for Meta/Etsy ads than digital products."}},{"@type":"Question","name":"How do KDP royalty presets work here?","acceptedAnswer":{"@type":"Answer","text":"Paperback models Amazon\u0027s 60% royalty rate (40% platform share) minus print cost; eBook models 70% royalty (30% share) minus delivery estimate."}},{"@type":"Question","name":"Where can I compare 6 marketplaces side-by-side?","acceptedAnswer":{"@type":"Answer","text":"Visit our sister portal EcomFeeDB for 36 country-specific fee calculators across Etsy, Shopify, Amazon FBA, TikTok Shop, eBay, and Gumroad."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="./index.html"><span class="brand-mark">IM</span><span>IndieMarginDB</span></a>
+  <nav class="nav">
+    <a href="./index.html#saas">SaaS</a>
+    <a href="./index.html#creator">Creator Fees</a>
+    <a href="./index.html#freelance">Freelance</a>
+    <a href="./index.html#pod">POD &amp; KDP</a>
+    <a href="./about.html">About</a>
+    <a href="https://superty-test.github.io/ecomfeedb/" target="_blank" rel="noopener noreferrer">EcomFeeDB</a>
+    <a href="https://superty-test.github.io/unitcraftlab/" target="_blank" rel="noopener noreferrer">UnitCraftLab</a>
+    <a href="https://superty-test.github.io/tokencostdb/" target="_blank" rel="noopener noreferrer">TokenCostDB</a>
+    <button type="button" class="theme-btn" id="theme-toggle">Dark</button>
+  </nav>
+</div></header>
+<main class="container">
+  <section class="hero">
+    <div class="crumb"><a href="./index.html">IndieMarginDB</a> / <a href="./index.html#pod">POD &amp; KDP Margins</a> / Printful Etsy T-Shirt</div>
+    <span class="pill">Free · Zero Tracking</span><span class="pill pill-em">Offline JS</span>
+    <h1>Printful Etsy T-Shirt Calculator</h1><p>Calculate unit profit, net margin %, Break-Even ROAS, and monthly profit for printful etsy t-shirt with editable print, shipping, ad, and platform fee inputs.</p>
+  </section>
+  <div class="calc-layout">
+  <section class="card" id="calc-form"><h2>Product &amp; Fee Inputs</h2><div class="field-grid">
+    <div class="field"><label for="inp-price">Selling Price ($)</label><input id="inp-price" type="number" step="0.5" min="0" value="26.99"></div>
+    <div class="field"><label for="inp-ship-chg">Shipping Charged ($)</label><input id="inp-ship-chg" type="number" step="0.25" min="0" value="4.99"></div>
+    <div class="field"><label for="inp-base">Base Print / Unit Cost ($)</label><input id="inp-base" type="number" step="0.25" min="0" value="12.95"></div>
+    <div class="field"><label for="inp-ship-cost">Fulfillment / Ship Cost ($)</label><input id="inp-ship-cost" type="number" step="0.25" min="0" value="4.69"></div>
+    <div class="field"><label for="inp-fee-pct">Platform / Royalty Cut (%)</label><input id="inp-fee-pct" type="number" step="0.5" min="0" max="50" value="9.5"></div>
+    <div class="field"><label for="inp-fee-fixed">Fixed Fee / Order ($)</label><input id="inp-fee-fixed" type="number" step="0.05" min="0" value="0.45"></div>
+    <div class="field"><label for="inp-ad">Ad Spend / Unit ($)</label><input id="inp-ad" type="number" step="0.25" min="0" value="3"></div>
+    <div class="field"><label for="inp-units">Units Sold / Month</label><input id="inp-units" type="number" step="10" min="0" value="100"></div>
+  </div></section>
+  <section class="card"><h2>Unit Margin &amp; Monthly Profit</h2>
+    <div class="kpi-grid"><div class="kpi ok"><div class="kpi-label">Net Profit / Unit</div><div class="kpi-val" id="kpi-1">-</div></div><div class="kpi primary"><div class="kpi-label">Net Margin %</div><div class="kpi-val" id="kpi-2">-</div></div></div>
+    <table class="ledger"><tbody>
+      <tr><td>Gross Order Revenue</td><td class="r" id="row-gross">-</td></tr>
+      <tr><td>Base + Shipping Cost</td><td class="r" id="row-base">-</td></tr>
+      <tr><td>Platform / Royalty Fees</td><td class="r" id="row-fees">-</td></tr>
+      <tr><td>Break-Even ROAS</td><td class="r" id="row-roas">-</td></tr>
+      <tr><td>Est. Monthly Profit</td><td class="r pos" id="row-mo-profit">-</td></tr>
+    </tbody></table>
+  </section>
+</div>
+  <div class="notice-box"><strong>Note:</strong> Editable reference print, shipping, and fee assumptions—verify current provider catalog pricing before listing.</div>
+  <section class="cta-box"><h2>Compare All 6 Marketplaces &amp; Track Multi-SKU Profit Offline</h2>
+  <p><strong>SellerProfit Pro</strong> combines 6-channel fee comparison, Landed Cost, 2D Price x ROAS heatmaps, and Multi-SKU monthly P&amp;L in one local HTML file + 20p PDF playbook.</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://supertymj.gumroad.com/l/sellerprofit-pro" target="_blank" rel="noopener noreferrer">SellerProfit Pro on Gumroad ($29)</a>
+    <a class="btn btn-secondary" href="https://www.etsy.com/shop/MidasOpsStudio" target="_blank" rel="noopener noreferrer">MidasOpsStudio Etsy ($24)</a>
+    <a class="btn btn-ghost" href="https://supertymj.gumroad.com/l/batchcraft-pro" target="_blank" rel="noopener noreferrer">BatchCraft Pro ($24)</a>
+  </div>
+</section>
+  <section class="card"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>Why are ad costs critical on Print-on-Demand?</h3><p>POD base garment + shipping often eats 55%-70% of selling price, leaving tighter margin for Meta/Etsy ads than digital products.</p></div>
+<div class="faq-item"><h3>How do KDP royalty presets work here?</h3><p>Paperback models Amazon&#39;s 60% royalty rate (40% platform share) minus print cost; eBook models 70% royalty (30% share) minus delivery estimate.</p></div>
+<div class="faq-item"><h3>Where can I compare 6 marketplaces side-by-side?</h3><p>Visit our sister portal EcomFeeDB for 36 country-specific fee calculators across Etsy, Shopify, Amazon FBA, TikTok Shop, eBay, and Gumroad.</p></div>
+</section>
+  <section class="card"><h2>Related POD &amp; KDP Margins Tools</h2><div class="chip-links"><a href="./printify-shopify-hoodie-margin-calculator.html">Printify Shopify Hoodie</a><a href="./pod-mug-shipping-profit-calculator.html">POD Ceramic Mug (11 oz)</a><a href="./pod-tote-bag-margin-calculator.html">POD Tote Bag Margin</a><a href="./kdp-paperback-royalty-calculator.html">KDP Paperback Royalty</a><a href="./kdp-ebook-70-vs-35-royalty-calculator.html">KDP eBook 70% Royalty</a><a href="./digital-planner-etsy-profit-calculator.html">Etsy Digital Planner</a><a href="./index.html">Browse All 36 Calculators</a></div></section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><strong>IndieMarginDB</strong> — Free SaaS, creator fee, freelance rate &amp; POD margin calculators (Zero tracking · Local JS)</div>
+    <div><a href="./index.html">All 36 Tools</a> · <a href="./about.html">About</a> · <a href="https://superty-test.github.io/ecomfeedb/" target="_blank" rel="noopener noreferrer">EcomFeeDB</a> · <a href="https://superty-test.github.io/feelens/" target="_blank" rel="noopener noreferrer">FeeLens MV3</a></div>
+  </div>
+  <p class="disclaimer"><strong>Reference Estimate &amp; Non-Advisory Disclaimer:</strong> Fee tiers, payment rates, and royalty schedules are editable reference estimates only. Verify live rates directly with Stripe, PayPal, Paddle, Amazon KDP, Printful, Printify, or your platform. Independent utility; not tax, accounting, legal, or financial advice. © 2026 IndieMarginDB.</p>
+</div></footer>
+<script type="application/json" id="calc-config">{"mode":"pod_margin","price":26.99,"shipChg":4.99,"base":12.95,"shipCost":4.69,"feePct":9.5,"feeFixed":0.45,"ad":3,"units":100}</script>
+<script src="./calc.js"></script>
+</body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paddle MoR Fees (Ref.) Calculator — IndieMarginDB</title>
+  <meta name="description" content="Estimate effective processing fees, refund drag, net payout per sale, monthly net income, and sales needed for $1,000 net with paddle mor fees (ref.).">
+  <link rel="canonical" href="https://superty-test.github.io/indiemargindb/paddle-mor-fee-calculator.html">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Paddle MoR Fees (Ref.) Calculator","description":"Estimate effective processing fees, refund drag, net payout per sale, monthly net income, and sales needed for $1,000 net with paddle mor fees (ref.).","url":"https://superty-test.github.io/indiemargindb/paddle-mor-fee-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these fee percentages exact for my account?","acceptedAnswer":{"@type":"Answer","text":"Fee rates vary by country, card type, currency conversion, and legacy plans. Always override % and fixed fee boxes with your official billing schedule."}},{"@type":"Question","name":"Does this include income taxes?","acceptedAnswer":{"@type":"Answer","text":"No. This calculates net payout after platform fees and refunds only; reserve your local income tax separately."}},{"@type":"Question","name":"Are my sales numbers uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Calculations run strictly locally in your browser with zero tracking or cookies."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="./index.html"><span class="brand-mark">IM</span><span>IndieMarginDB</span></a>
+  <nav class="nav">
+    <a href="./index.html#saas">SaaS</a>
+    <a href="./index.html#creator">Creator Fees</a>
+    <a href="./index.html#freelance">Freelance</a>
+    <a href="./index.html#pod">POD &amp; KDP</a>
+    <a href="./about.html">About</a>
+    <a href="https://superty-test.github.io/ecomfeedb/" target="_blank" rel="noopener noreferrer">EcomFeeDB</a>
+    <a href="https://superty-test.github.io/unitcraftlab/" target="_blank" rel="noopener noreferrer">UnitCraftLab</a>
+    <a href="https://superty-test.github.io/tokencostdb/" target="_blank" rel="noopener noreferrer">TokenCostDB</a>
+    <button type="button" class="theme-btn" id="theme-toggle">Dark</button>
+  </nav>
+</div></header>
+<main class="container">
+  <section class="hero">
+    <div class="crumb"><a href="./index.html">IndieMarginDB</a> / <a href="./index.html#creator">Creator &amp; Payment Fees</a> / Paddle MoR Fees (Ref.)</div>
+    <span class="pill">Free · Zero Tracking</span><span class="pill pill-em">Offline JS</span>
+    <h1>Paddle MoR Fees (Ref.) Calculator</h1><p>Estimate effective processing fees, refund drag, net payout per sale, monthly net income, and sales needed for $1,000 net with paddle mor fees (ref.).</p>
+  </section>
+  <div class="calc-layout">
+  <section class="card" id="calc-form"><h2>Sales &amp; Fee Inputs</h2><div class="field-grid">
+    <div class="field"><label for="inp-price">Price per Sale ($)</label><input id="inp-price" type="number" step="0.5" min="0" value="39"></div>
+    <div class="field"><label for="inp-sales">Sales / Month</label><input id="inp-sales" type="number" step="1" min="0" value="100"></div>
+    <div class="field"><label for="inp-fee-pct">Platform + Proc Fee (%)</label><input id="inp-fee-pct" type="number" step="0.1" min="0" max="60" value="5"></div>
+    <div class="field"><label for="inp-fee-fixed">Fixed Fee / Tx ($)</label><input id="inp-fee-fixed" type="number" step="0.05" min="0" value="0.5"></div>
+    <div class="field full"><label for="inp-refund">Refund / Dispute Reserve (%)</label><input id="inp-refund" type="number" step="0.5" min="0" max="50" value="2.5"></div>
+  </div></section>
+  <section class="card"><h2>Net Payout Breakdown</h2>
+    <div class="kpi-grid"><div class="kpi ok"><div class="kpi-label">Monthly Net Payout</div><div class="kpi-val" id="kpi-1">-</div></div><div class="kpi primary"><div class="kpi-label">Net / Sale</div><div class="kpi-val" id="kpi-2">-</div></div></div>
+    <table class="ledger"><tbody>
+      <tr><td>Gross Monthly Revenue</td><td class="r" id="row-gross">-</td></tr>
+      <tr><td>Total Fees</td><td class="r" id="row-fees">-</td></tr>
+      <tr><td>Refund Reserve</td><td class="r" id="row-refund">-</td></tr>
+      <tr><td>Annualized Net Income</td><td class="r pos" id="row-annual">-</td></tr>
+      <tr><td>Milestone Target</td><td class="r" id="row-bep-target">-</td></tr>
+    </tbody></table>
+  </section>
+</div>
+  <div class="notice-box"><strong>Note:</strong> Reference fee preset (5% + $0.5 per transaction). Edit rates freely for international or Discover tiers.</div>
+  <section class="cta-box"><h2>Compare All 6 Marketplaces &amp; Track Multi-SKU Profit Offline</h2>
+  <p><strong>SellerProfit Pro</strong> combines 6-channel fee comparison, Landed Cost, 2D Price x ROAS heatmaps, and Multi-SKU monthly P&amp;L in one local HTML file + 20p PDF playbook.</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://supertymj.gumroad.com/l/sellerprofit-pro" target="_blank" rel="noopener noreferrer">SellerProfit Pro on Gumroad ($29)</a>
+    <a class="btn btn-secondary" href="https://www.etsy.com/shop/MidasOpsStudio" target="_blank" rel="noopener noreferrer">MidasOpsStudio Etsy ($24)</a>
+    <a class="btn btn-ghost" href="https://supertymj.gumroad.com/l/batchcraft-pro" target="_blank" rel="noopener noreferrer">BatchCraft Pro ($24)</a>
+  </div>
+</section>
+  <section class="card"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>Are these fee percentages exact for my account?</h3><p>Fee rates vary by country, card type, currency conversion, and legacy plans. Always override % and fixed fee boxes with your official billing schedule.</p></div>
+<div class="faq-item"><h3>Does this include income taxes?</h3><p>No. This calculates net payout after platform fees and refunds only; reserve your local income tax separately.</p></div>
+<div class="faq-item"><h3>Are my sales numbers uploaded anywhere?</h3><p>No. Calculations run strictly locally in your browser with zero tracking or cookies.</p></div>
+</section>
+  <section class="card"><h2>Related Creator &amp; Payment Fees Tools</h2><div class="chip-links"><a href="./stripe-fee-calculator-us.html">Stripe US Fees</a><a href="./paypal-seller-fee-calculator-us.html">PayPal Seller US Fees</a><a href="./patreon-creator-fee-calculator.html">Patreon Creator Fees (Ref.)</a><a href="./substack-paid-newsletter-fee-calculator.html">Substack Paid Fees (Ref.)</a><a href="./ko-fi-buy-me-a-coffee-fee-calculator.html">Ko-fi / BMAC Fees (Ref.)</a><a href="./digital-product-launch-profit-calculator.html">Digital Product Launch</a><a href="./index.html">Browse All 36 Calculators</a></div></section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><strong>IndieMarginDB</strong> — Free SaaS, creator fee, freelance rate &amp; POD margin calculators (Zero tracking · Local JS)</div>
+    <div><a href="./index.html">All 36 Tools</a> · <a href="./about.html">About</a> · <a href="https://superty-test.github.io/ecomfeedb/" target="_blank" rel="noopener noreferrer">EcomFeeDB</a> · <a href="https://superty-test.github.io/feelens/" target="_blank" rel="noopener noreferrer">FeeLens MV3</a></div>
+  </div>
+  <p class="disclaimer"><strong>Reference Estimate &amp; Non-Advisory Disclaimer:</strong> Fee tiers, payment rates, and royalty schedules are editable reference estimates only. Verify live rates directly with Stripe, PayPal, Paddle, Amazon KDP, Printful, Printify, or your platform. Independent utility; not tax, accounting, legal, or financial advice. © 2026 IndieMarginDB.</p>
+</div></footer>
+<script type="application/json" id="calc-config">{"mode":"creator_fee","price":39,"sales":100,"feePct":5,"feeFixed":0.5,"refund":2.5}</script>
+<script src="./calc.js"></script>
+</body></html>

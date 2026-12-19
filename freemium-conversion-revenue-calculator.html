@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freemium Paid Cohort Calculator — IndieMarginDB</title>
+  <meta name="description" content="Calculate MRR, ARR, gross-margin-adjusted LTV, LTV:CAC ratio, CAC payback months, monthly churned MRR, and estimated exit valuation for freemium paid cohort.">
+  <link rel="canonical" href="https://superty-test.github.io/indiemargindb/freemium-conversion-revenue-calculator.html">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freemium Paid Cohort Calculator","description":"Calculate MRR, ARR, gross-margin-adjusted LTV, LTV:CAC ratio, CAC payback months, monthly churned MRR, and estimated exit valuation for freemium paid cohort.","url":"https://superty-test.github.io/indiemargindb/freemium-conversion-revenue-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is gross-margin LTV calculated?","acceptedAnswer":{"@type":"Answer","text":"LTV equals (ARPU x Gross Margin %) / Monthly Churn Rate. Including gross margin prevents inflating LTV on AI or support-heavy products."}},{"@type":"Question","name":"What is a healthy LTV:CAC benchmark?","acceptedAnswer":{"@type":"Answer","text":"Many bootstrapped and SaaS operators target at least 3.0x LTV:CAC with a CAC payback period under 12 months."}},{"@type":"Question","name":"Is valuation guaranteed at the selected ARR multiple?","acceptedAnswer":{"@type":"Answer","text":"No. Real acquisition multiples depend on growth rate, churn stability, owner hours, and buyer demand."}}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="./index.html"><span class="brand-mark">IM</span><span>IndieMarginDB</span></a>
+  <nav class="nav">
+    <a href="./index.html#saas">SaaS</a>
+    <a href="./index.html#creator">Creator Fees</a>
+    <a href="./index.html#freelance">Freelance</a>
+    <a href="./index.html#pod">POD &amp; KDP</a>
+    <a href="./about.html">About</a>
+    <a href="https://superty-test.github.io/ecomfeedb/" target="_blank" rel="noopener noreferrer">EcomFeeDB</a>
+    <a href="https://superty-test.github.io/unitcraftlab/" target="_blank" rel="noopener noreferrer">UnitCraftLab</a>
+    <a href="https://superty-test.github.io/tokencostdb/" target="_blank" rel="noopener noreferrer">TokenCostDB</a>
+    <button type="button" class="theme-btn" id="theme-toggle">Dark</button>
+  </nav>
+</div></header>
+<main class="container">
+  <section class="hero">
+    <div class="crumb"><a href="./index.html">IndieMarginDB</a> / <a href="./index.html#saas">SaaS Unit Economics</a> / Freemium Paid Cohort</div>
+    <span class="pill">Free · Zero Tracking</span><span class="pill pill-em">Offline JS</span>
+    <h1>Freemium Paid Cohort Calculator</h1><p>Calculate MRR, ARR, gross-margin-adjusted LTV, LTV:CAC ratio, CAC payback months, monthly churned MRR, and estimated exit valuation for freemium paid cohort.</p>
+  </section>
+  <div class="calc-layout">
+  <section class="card" id="calc-form"><h2>SaaS Metrics Inputs</h2><div class="field-grid">
+    <div class="field"><label for="inp-arpu">ARPU ($/mo)</label><input id="inp-arpu" type="number" step="1" min="0" value="19"></div>
+    <div class="field"><label for="inp-cust">Active Customers</label><input id="inp-cust" type="number" step="1" min="0" value="400"></div>
+    <div class="field"><label for="inp-gm">Gross Margin (%)</label><input id="inp-gm" type="number" step="1" min="0" max="100" value="78"></div>
+    <div class="field"><label for="inp-churn">Monthly Churn (%)</label><input id="inp-churn" type="number" step="0.1" min="0.1" max="50" value="6.5"></div>
+    <div class="field"><label for="inp-cac">CAC ($/customer)</label><input id="inp-cac" type="number" step="5" min="0" value="45"></div>
+    <div class="field"><label for="inp-mult">ARR Valuation Multiple (x)</label><input id="inp-mult" type="number" step="0.1" min="0.5" value="3"></div>
+  </div></section>
+  <section class="card"><h2>Unit Economics &amp; Valuation</h2>
+    <div class="kpi-grid"><div class="kpi primary"><div class="kpi-label">Gross-Margin LTV</div><div class="kpi-val" id="kpi-1">-</div></div><div class="kpi ok"><div class="kpi-label">LTV : CAC Ratio</div><div class="kpi-val" id="kpi-2">-</div></div></div>
+    <table class="ledger"><tbody>
+      <tr><td>MRR</td><td class="r" id="row-mrr">-</td></tr>
+      <tr><td>ARR</td><td class="r" id="row-arr">-</td></tr>
+      <tr><td>Monthly Gross Profit</td><td class="r" id="row-gp">-</td></tr>
+      <tr><td>Monthly Churned MRR</td><td class="r" id="row-churn-mrr">-</td></tr>
+      <tr><td>CAC Payback Period</td><td class="r" id="row-payback">-</td></tr>
+      <tr><td>Illustrative Valuation</td><td class="r pos" id="row-val">-</td></tr>
+    </tbody></table>
+  </section>
+</div>
+  <div class="notice-box"><strong>Note:</strong> All SaaS benchmarks are illustrative planning estimates only; adjust churn, margin, and ARR multiple to fit your business.</div>
+  <section class="cta-box"><h2>Want Automated Solo-Founder Ops &amp; Offline Margin Studios?</h2>
+  <p>Explore zero-subscription offline HTML toolkits and production n8n/MCP automation workflows from <strong>MidasOpsStudio</strong>.</p>
+  <div class="cta-actions">
+    <a class="btn btn-primary" href="https://supertymj.gumroad.com/l/mcp-n8n-ops-pack" target="_blank" rel="noopener noreferrer">MCP &amp; n8n Ops Pack ($39)</a>
+    <a class="btn btn-secondary" href="https://supertymj.gumroad.com/l/agentops-studio-2026" target="_blank" rel="noopener noreferrer">AgentOps Studio 2026 ($29)</a>
+    <a class="btn btn-ghost" href="https://supertymj.gumroad.com/l/sellerprofit-pro" target="_blank" rel="noopener noreferrer">SellerProfit Pro ($29)</a>
+  </div>
+</section>
+  <section class="card"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>How is gross-margin LTV calculated?</h3><p>LTV equals (ARPU x Gross Margin %) / Monthly Churn Rate. Including gross margin prevents inflating LTV on AI or support-heavy products.</p></div>
+<div class="faq-item"><h3>What is a healthy LTV:CAC benchmark?</h3><p>Many bootstrapped and SaaS operators target at least 3.0x LTV:CAC with a CAC payback period under 12 months.</p></div>
+<div class="faq-item"><h3>Is valuation guaranteed at the selected ARR multiple?</h3><p>No. Real acquisition multiples depend on growth rate, churn stability, owner hours, and buyer demand.</p></div>
+</section>
+  <section class="card"><h2>Related SaaS Unit Economics Tools</h2><div class="chip-links"><a href="./saas-ltv-cac-ratio-calculator.html">SaaS LTV:CAC Ratio</a><a href="./saas-churn-mrr-impact-calculator.html">SaaS Churn MRR Impact</a><a href="./saas-net-revenue-retention-calculator.html">SaaS Retention &amp; LTV</a><a href="./saas-magic-number-calculator.html">SaaS Efficiency &amp; Payback</a><a href="./saas-rule-of-40-calculator.html">SaaS Profit Margin Check</a><a href="./saas-payback-period-calculator.html">CAC Payback Period</a><a href="./index.html">Browse All 36 Calculators</a></div></section>
+</main>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div><strong>IndieMarginDB</strong> — Free SaaS, creator fee, freelance rate &amp; POD margin calculators (Zero tracking · Local JS)</div>
+    <div><a href="./index.html">All 36 Tools</a> · <a href="./about.html">About</a> · <a href="https://superty-test.github.io/ecomfeedb/" target="_blank" rel="noopener noreferrer">EcomFeeDB</a> · <a href="https://superty-test.github.io/feelens/" target="_blank" rel="noopener noreferrer">FeeLens MV3</a></div>
+  </div>
+  <p class="disclaimer"><strong>Reference Estimate &amp; Non-Advisory Disclaimer:</strong> Fee tiers, payment rates, and royalty schedules are editable reference estimates only. Verify live rates directly with Stripe, PayPal, Paddle, Amazon KDP, Printful, Printify, or your platform. Independent utility; not tax, accounting, legal, or financial advice. © 2026 IndieMarginDB.</p>
+</div></footer>
+<script type="application/json" id="calc-config">{"mode":"saas_unit","arpu":19,"gm":78,"churn":6.5,"cac":45,"cust":400,"mult":3}</script>
+<script src="./calc.js"></script>
+</body></html>
